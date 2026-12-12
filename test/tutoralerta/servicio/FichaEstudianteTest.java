@@ -1,21 +1,18 @@
 package tutoralerta.servicio;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
+
 import java.time.LocalDate;
 import java.util.List;
+import org.junit.jupiter.api.Test;
 import tutoralerta.modelo.Evaluacion;
 import tutoralerta.modelo.Nota;
 import tutoralerta.modelo.Sesion;
 
-public class FichaEstudianteTestRunner {
+class FichaEstudianteTest {
 
-    public static void main(String[] args) {
-        testPorcentajeAsistencia();
-        testPromedioSobre20();
-        testOrdenamientoNotasYFaltas();
-        System.out.println("OK - Todos los tests pasaron");
-    }
-
-    static void testPorcentajeAsistencia() {
+    @Test
+    void porcentajeAsistenciaYCasosSinDatos() {
         FichaEstudianteServicio servicio = new FichaEstudianteServicio();
         String cedula = "1726562322";
         List<Sesion> sesiones = List.of(
@@ -29,23 +26,21 @@ public class FichaEstudianteTestRunner {
                 new Sesion(LocalDate.of(2026, 11, 8), cedula, "AUSENTE")
         );
 
-        assert "87,5 %".equals(servicio.calcularPorcentajeAsistencia(cedula, sesiones))
-                : "Fallo CP1: porcentaje asistencia";
-        assert "Sin datos".equals(servicio.calcularPorcentajeAsistencia(cedula, List.of()))
-                : "Fallo CP2: sin sesiones";
+        assertEquals("87,5 %", servicio.calcularPorcentajeAsistencia(cedula, sesiones));
+        assertEquals("Sin datos", servicio.calcularPorcentajeAsistencia(cedula, List.of()));
     }
 
-    static void testPromedioSobre20() {
+    @Test
+    void promedioSobre20YCasoSinNotas() {
         FichaEstudianteServicio servicio = new FichaEstudianteServicio();
         List<Double> notas = List.of(14.0, 16.0, 15.0);
 
-        assert "15,00".equals(servicio.calcularPromedio(notas))
-                : "Fallo CP3: promedio sobre 20";
-        assert "Sin notas".equals(servicio.calcularPromedio(List.of()))
-                : "Fallo CP4: sin notas";
+        assertEquals("15,00", servicio.calcularPromedio(notas));
+        assertEquals("Sin notas", servicio.calcularPromedio(List.of()));
     }
 
-    static void testOrdenamientoNotasYFaltas() {
+    @Test
+    void ordenamientoNotasYFaltasRecientesPrimero() {
         FichaEstudianteServicio servicio = new FichaEstudianteServicio();
         String cedula = "1726562322";
 
@@ -61,8 +56,7 @@ public class FichaEstudianteTestRunner {
         );
 
         List<Nota> notasOrdenadas = servicio.obtenerNotasOrdenadasRecientesPrimero(cedula, evaluaciones, notas);
-        assert List.of("E2", "E3", "E1").equals(notasOrdenadas.stream().map(Nota::getIdEvaluacion).toList())
-                : "Fallo CP5: ordenamiento de notas";
+        assertEquals(List.of("E2", "E3", "E1"), notasOrdenadas.stream().map(Nota::getIdEvaluacion).toList());
 
         List<Sesion> sesiones = List.of(
                 new Sesion(LocalDate.of(2026, 9, 10), cedula, "AUSENTE"),
@@ -72,11 +66,13 @@ public class FichaEstudianteTestRunner {
         );
 
         List<LocalDate> faltasOrdenadas = servicio.obtenerFaltasOrdenadasRecientesPrimero(cedula, sesiones);
-        assert List.of(
-                LocalDate.of(2026, 11, 2),
-                LocalDate.of(2026, 10, 12),
-                LocalDate.of(2026, 9, 10)
-        ).equals(faltasOrdenadas)
-                : "Fallo CP6: ordenamiento de faltas";
+        assertEquals(
+                List.of(
+                        LocalDate.of(2026, 11, 2),
+                        LocalDate.of(2026, 10, 12),
+                        LocalDate.of(2026, 9, 10)
+                ),
+                faltasOrdenadas
+        );
     }
 }
