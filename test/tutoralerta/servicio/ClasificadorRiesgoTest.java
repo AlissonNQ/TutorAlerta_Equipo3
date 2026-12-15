@@ -45,4 +45,14 @@ public class ClasificadorRiesgoTest {
         assertEquals("Medio", nivel);
     }
 
+    @Test // CP-05: Valor límite superior de Alto en promedio (14 pasa a Medio) 
+    public void riesgoMedioEnLimiteSuperiorPromedio14() {
+        //arrange
+        ClasificadorRiesgo clasificador = new ClasificadorRiesgo();
+        //act
+        String nivel = clasificador.clasificarNivel(85.00, 14.00, 0.01);
+        //assert
+        assertEquals("Medio", nivel);
+    }
+
 }
