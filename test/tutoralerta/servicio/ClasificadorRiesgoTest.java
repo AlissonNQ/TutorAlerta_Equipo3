@@ -10,7 +10,7 @@ public class ClasificadorRiesgoTest {
         //arrange
         ClasificadorRiesgo clasificador = new ClasificadorRiesgo();
         //act
-        String nivel = clasificador.clasificarNivel(69.9,18.0);
+        String nivel = clasificador.clasificarNivel(69.90,18.00, 0.01);
         //assert
         assertEquals("Alto", nivel);
     }
@@ -20,9 +20,19 @@ public class ClasificadorRiesgoTest {
         //arrange
         ClasificadorRiesgo clasificador = new ClasificadorRiesgo();
         //act
-        String nivel = clasificador.clasificarNivel(85.0, 13.0);
+        String nivel = clasificador.clasificarNivel(85.00, 13.00, 0.01);
         //assert
         assertEquals("Alto", nivel);
+    }
+
+    @Test //CP-03: Riesgo Alto cuando ambos valores son críticos
+    public void riesgoAltoCuandoAmbosValoresSonCriticos(){
+        //arrange
+        ClasificadorRiesgo clasificador = new ClasificadorRiesgo();
+        //act
+        String resultado = clasificador.clasificarNivel(65.00, 12.50, 0.01);
+        //assert
+        assertEquals("Alto", resultado);
     }
 
 }
