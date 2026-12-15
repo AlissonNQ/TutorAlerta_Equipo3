@@ -11,6 +11,9 @@ public class ClasificadorRiesgo {
         if (asistencia < 70 || promedio < 14) {
             return "Alto";
         }
+        if (asistencia < 80) {
+            return "Medio";
+        }
         throw new UnsupportedOperationException("Clasificación pendiente para esta asistencia");
     }
 }
