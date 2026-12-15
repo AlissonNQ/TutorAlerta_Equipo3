@@ -55,4 +55,14 @@ public class ClasificadorRiesgoTest {
         assertEquals("Medio", nivel);
     }
 
+    @Test // CP-06: Riesgo Medio por asistencia (<80%) 
+    public void riesgoMedioPorAsistenciaMenorA80() {
+        //arrange
+        ClasificadorRiesgo clasificador = new ClasificadorRiesgo();
+        //act
+        String nivel = clasificador.clasificarNivel(75.00, 18.00, 0.01);
+        //assert
+        assertEquals("Medio", nivel);
+    }
+
 }
