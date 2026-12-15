@@ -77,8 +77,21 @@ public class ClasificadorRiesgoTest {
 
     @Test // CP-08: Valor límite superior de Medio (80% pasa a Bajo)
     public void riesgoBajoEnLimiteSuperiorAsistencia80() {
+        //arrange
         ClasificadorRiesgo clasificador = new ClasificadorRiesgo();
+        //act
         String nivel = clasificador.clasificarNivel(80.00, 17.00, 0.01);
+        //assert
+        assertEquals("Bajo", nivel);
+    }
+
+    @Test // CP-09: Valor límite superior de Medio en promedio (16 pasa a Bajo) 
+    public void riesgoBajoEnLimiteSuperiorPromedio16() {
+        //arrange
+        ClasificadorRiesgo clasificador = new ClasificadorRiesgo();
+        //act
+        String nivel = clasificador.clasificarNivel(90.00, 16.00, 0.01);
+        //assert
         assertEquals("Bajo", nivel);
     }
 
