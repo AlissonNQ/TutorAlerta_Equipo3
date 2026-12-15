@@ -19,6 +19,6 @@ public class ClasificadorRiesgo {
         if (asistencia < LIMITE_ASISTENCIA_RIESGO_MEDIO || promedio < LIMITE_PROMEDIO_RIESGO_MEDIO) {
             return "Medio";
         }
-        throw new UnsupportedOperationException("Clasificación pendiente para esta asistencia");
+        return "Bajo";
     }
 }
