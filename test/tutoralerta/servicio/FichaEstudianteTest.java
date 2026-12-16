@@ -44,4 +44,22 @@ public class FichaEstudianteTest {
         //assert
         assertEquals("66,7 %", resultado);
     }
+
+    @Test //CP-03: Asistencia perfecta (5 de 5 sesiones -> 100,0 %)
+    public void asistenciaPerfecta(){
+        //arrange
+        FichaEstudianteServicio servicio = new FichaEstudianteServicio();
+        String cedula = "1726562322";
+        List<Sesion> sesiones = List.of(
+                new Sesion(LocalDate.of(2026, 3, 1), cedula, "PRESENTE"),
+                new Sesion(LocalDate.of(2026, 3, 2), cedula, "PRESENTE"),
+                new Sesion(LocalDate.of(2026, 3, 3), cedula, "PRESENTE"),
+                new Sesion(LocalDate.of(2026, 3, 4), cedula, "PRESENTE"),
+                new Sesion(LocalDate.of(2026, 3, 5), cedula, "PRESENTE")
+        );
+        //act
+        String resultado = servicio.calcularPorcentajeAsistencia(cedula, sesiones);
+        //assert
+        assertEquals("100,0 %", resultado);
+    }
 }
