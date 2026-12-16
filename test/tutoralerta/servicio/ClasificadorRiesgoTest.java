@@ -115,4 +115,14 @@ public class ClasificadorRiesgoTest {
         assertEquals("Medio", nivel);
     }
 
+    @Test // CP-12: Sin sesiones ni notas registradas
+    public void clasificacionSinSesionesNiNotas() {
+        //arrange
+        ClasificadorRiesgo clasificador = new ClasificadorRiesgo();
+        //act
+        String nivel = clasificador.clasificarNivel(null, null, 0.01);
+        //assert
+        assertEquals("Bajo", nivel);
+    }
+
 }
