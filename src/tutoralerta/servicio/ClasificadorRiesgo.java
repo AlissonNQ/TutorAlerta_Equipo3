@@ -12,6 +12,15 @@ public class ClasificadorRiesgo {
         return clasificarNivel(asistencia, promedio);
     }
 
+    /**
+     * Clasifica según el mayor riesgo indicado por la asistencia y el promedio.
+     * Con al menos 80 % de asistencia, un promedio de 15,99 indica riesgo medio
+     * y uno de 16 exactos ya indica riesgo bajo.
+     *
+     * @param asistencia porcentaje de asistencia de 0 a 100
+     * @param promedio promedio de notas sobre 20
+     * @return "Alto", "Medio" o "Bajo"
+     */
     public String clasificarNivel(double asistencia, double promedio) {
         if (asistencia < LIMITE_ASISTENCIA_RIESGO_ALTO || promedio < LIMITE_PROMEDIO_RIESGO_ALTO) {
             return "Alto";
