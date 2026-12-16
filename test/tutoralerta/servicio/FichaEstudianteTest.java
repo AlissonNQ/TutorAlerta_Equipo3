@@ -150,4 +150,23 @@ public class FichaEstudianteTest {
         //assert
         assertEquals(List.of(18.0, 15.0, 12.0), calificaciones);
     }
+
+    @Test //CP-10: Filtrado y orden de fechas de inasistencia (["10/03", "05/03"])
+    public void filtradoYOrdenFechasInasistencia(){
+        //arrange
+        FichaEstudianteServicio servicio = new FichaEstudianteServicio();
+        String cedula = "1726562322";
+        List<Sesion> sesiones = List.of(
+                new Sesion(LocalDate.of(2026, 3, 1), cedula, "PRESENTE"),
+                new Sesion(LocalDate.of(2026, 3, 5), cedula, "AUSENTE"),
+                new Sesion(LocalDate.of(2026, 3, 10), cedula, "AUSENTE")
+        );
+        //act
+        List<LocalDate> faltas = servicio.obtenerFaltasOrdenadasRecientesPrimero(cedula, sesiones);
+        //assert
+        assertEquals(
+                List.of(LocalDate.of(2026, 3, 10), LocalDate.of(2026, 3, 5)),
+                faltas
+        );
+    }
 }
