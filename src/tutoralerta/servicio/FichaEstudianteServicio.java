@@ -9,9 +9,17 @@ import tutoralerta.modelo.Sesion;
 public class FichaEstudianteServicio {
 
     public String calcularPorcentajeAsistencia(String cedula, List<Sesion> sesiones) {
+        if (cedula == null || cedula.isBlank() || sesiones == null || sesiones.isEmpty()) {
+            return "Sin datos";
+        }
+
         List<Sesion> sesionesEstudiante = sesiones.stream()
                 .filter(s -> cedula.equals(s.getCedula()))
                 .toList();
+
+        if (sesionesEstudiante.isEmpty()) {
+            return "Sin datos";
+        }
 
         long presentes = sesionesEstudiante.stream()
                 .filter(s -> "PRESENTE".equalsIgnoreCase(s.getEstado()))
