@@ -8,7 +8,7 @@ public class ClasificadorRiesgo {
     private static final double LIMITE_PROMEDIO_RIESGO_MEDIO = 16;
 
     // Los límites de riesgo son estrictos, incluso si se proporciona una tolerancia.
-    public String clasificarNivel(double asistencia, Double promedio, double toleranciaIgnorada) {
+    public String clasificarNivel(Double asistencia, Double promedio, double toleranciaIgnorada) {
         return clasificarNivel(asistencia, promedio);
     }
 
@@ -17,16 +17,16 @@ public class ClasificadorRiesgo {
      * Con al menos 80 % de asistencia, un promedio de 15,99 indica riesgo medio
      * y uno de 16 exactos ya indica riesgo bajo.
      *
-     * @param asistencia porcentaje de asistencia de 0 a 100
+     * @param asistencia porcentaje de asistencia de 0 a 100 o null si no hay sesiones
      * @param promedio promedio de notas sobre 20 o null si no hay notas
      * @return "Alto", "Medio" o "Bajo"
      */
-    public String clasificarNivel(double asistencia, Double promedio) {
-        if (asistencia < LIMITE_ASISTENCIA_RIESGO_ALTO
+    public String clasificarNivel(Double asistencia, Double promedio) {
+        if ((asistencia != null && asistencia < LIMITE_ASISTENCIA_RIESGO_ALTO)
                 || (promedio != null && promedio < LIMITE_PROMEDIO_RIESGO_ALTO)) {
             return "Alto";
         }
-        if (asistencia < LIMITE_ASISTENCIA_RIESGO_MEDIO
+        if ((asistencia != null && asistencia < LIMITE_ASISTENCIA_RIESGO_MEDIO)
                 || (promedio != null && promedio < LIMITE_PROMEDIO_RIESGO_MEDIO)) {
             return "Medio";
         }
