@@ -39,13 +39,17 @@ public class ClasificadorRiesgo {
     }
 
     public List<String> obtenerListaRiesgo(List<RegistroRiesgo> entradas, double tolerancia) {
-        record Clasificado(String apellido, String nivel) {}
+        record Clasificado(String apellido, String nivel) {
+            boolean requiereTutoria() {
+                return "Alto".equals(nivel) || "Medio".equals(nivel);
+            }
+        }
 
         Collator ordenApellidos = Collator.getInstance(Locale.forLanguageTag("es-EC"));
         return entradas.stream()
                 .map(r -> new Clasificado(r.apellido(),
                         clasificarNivel(r.asistencia(), r.promedio(), tolerancia)))
-                .filter(c -> !"Bajo".equals(c.nivel()))
+                .filter(Clasificado::requiereTutoria)
                 .sorted(Comparator.comparingInt((Clasificado c) -> "Alto".equals(c.nivel()) ? 0 : 1)
                         .thenComparing(Clasificado::apellido, ordenApellidos))
                 .map(c -> c.apellido() + " (" + c.nivel() + ")")
