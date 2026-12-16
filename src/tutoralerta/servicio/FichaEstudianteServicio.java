@@ -21,7 +21,10 @@ public class FichaEstudianteServicio {
             return "Sin datos";
         }
 
-        double porcentaje = (presentes * 100.0) / sesionesEstudiante.size();
+        double porcentaje = (presentes == sesionesEstudiante.size())
+                ? 100.0
+                : (presentes * 100.0) / sesionesEstudiante.size();
+
         DecimalFormatSymbols symbols = new DecimalFormatSymbols(Locale.of("es", "EC"));
         symbols.setDecimalSeparator(',');
         DecimalFormat df = new DecimalFormat("0.0", symbols);
