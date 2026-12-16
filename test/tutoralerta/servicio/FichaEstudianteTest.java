@@ -114,4 +114,15 @@ public class FichaEstudianteTest {
         //assert
         assertEquals("14,67", resultado);
     }
+
+    @Test //CP-08: Estudiante sin notas (lista vacía -> "Sin notas")
+    public void estudianteSinNotas(){
+        //arrange
+        FichaEstudianteServicio servicio = new FichaEstudianteServicio();
+        List<Double> notas = List.of();
+        //act
+        String resultado = servicio.calcularPromedio(notas);
+        //assert
+        assertEquals("Sin notas", resultado);
+    }
 }
