@@ -31,4 +31,15 @@ public class FichaEstudianteServicio {
         DecimalFormat df = new DecimalFormat("0.0", symbols);
         return df.format(porcentaje) + " %";
     }
+
+    public String calcularPromedio(List<Double> notas) {
+        double suma = 0.0;
+        for (Double nota : notas) {
+            if (nota != null) {
+                suma += nota;
+            }
+        }
+        double promedio = suma / notas.size();
+        return String.format(Locale.of("es", "EC"), "%.1f0", promedio);
+    }
 }
