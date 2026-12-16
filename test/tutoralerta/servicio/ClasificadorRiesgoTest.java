@@ -150,4 +150,17 @@ public class ClasificadorRiesgoTest {
         assertEquals(esperados, clasificador.obtenerListaRiesgo(entradas, 0.01));
     }
 
+    @Test // CP-14: Lista de riesgo vacía cuando todos están en riesgo Bajo
+    public void listaDeRiesgoVaciaCuandoTodosEstanEnBajo() {
+        //arrange
+        ClasificadorRiesgo clasificador = new ClasificadorRiesgo();
+        //act
+        List<RegistroRiesgo> entradas = List.of(
+                new RegistroRiesgo("Cruz", 95.0, 18.0),
+                new RegistroRiesgo("Díaz", 80.0, 16.0)
+        );
+        //assert
+        assertEquals(List.of(), clasificador.obtenerListaRiesgo(entradas, 0.01));
+    }
+
 }
