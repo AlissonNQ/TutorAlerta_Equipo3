@@ -4,6 +4,9 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import java.time.LocalDate;
 import java.util.List;
 import org.junit.jupiter.api.Test;
+
+import tutoralerta.modelo.Evaluacion;
+import tutoralerta.modelo.Nota;
 import tutoralerta.modelo.Sesion;
 
 public class FichaEstudianteTest {
@@ -124,5 +127,27 @@ public class FichaEstudianteTest {
         String resultado = servicio.calcularPromedio(notas);
         //assert
         assertEquals("Sin notas", resultado);
+    }
+
+    @Test //CP-09: Orden cronológico inverso de notas ([10/01: 12, 20/01: 18, 15/01: 15] -> [18, 15, 12])
+    public void ordenCronologicoInversoDeNotas(){
+        //arrange
+        FichaEstudianteServicio servicio = new FichaEstudianteServicio();
+        String cedula = "1726562322";
+        List<Evaluacion> evaluaciones = List.of(
+                new Evaluacion("E1", "Eval 1", LocalDate.of(2026, 1, 10)),
+                new Evaluacion("E2", "Eval 2", LocalDate.of(2026, 1, 20)),
+                new Evaluacion("E3", "Eval 3", LocalDate.of(2026, 1, 15))
+        );
+        List<Nota> notas = List.of(
+                new Nota("E1", cedula, 12.0),
+                new Nota("E2", cedula, 18.0),
+                new Nota("E3", cedula, 15.0)
+        );
+        //act
+        List<Nota> ordenadas = servicio.obtenerNotasOrdenadasRecientesPrimero(cedula, evaluaciones, notas);
+        List<Double> calificaciones = ordenadas.stream().map(Nota::getCalificacion).toList();
+        //assert
+        assertEquals(List.of(18.0, 15.0, 12.0), calificaciones);
     }
 }
