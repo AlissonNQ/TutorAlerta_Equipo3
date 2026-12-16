@@ -80,4 +80,16 @@ public class FichaEstudianteTest {
         //assert
         assertEquals("0,0 %", resultado);
     }
+
+    @Test //CP-05: Sin sesiones registradas (división por cero -> "Sin datos")
+    public void sinSesionesRegistradas(){
+        //arrange
+        FichaEstudianteServicio servicio = new FichaEstudianteServicio();
+        String cedula = "1726562322";
+        List<Sesion> sesiones = List.of();
+        //act
+        String resultado = servicio.calcularPorcentajeAsistencia(cedula, sesiones);
+        //assert
+        assertEquals("Sin datos", resultado);
+    }
 }
