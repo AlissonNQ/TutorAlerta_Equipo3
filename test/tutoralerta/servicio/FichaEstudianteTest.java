@@ -62,4 +62,22 @@ public class FichaEstudianteTest {
         //assert
         assertEquals("100,0 %", resultado);
     }
+
+    @Test //CP-04: Asistencia nula (0 de 5 sesiones -> 0,0 %)
+    public void asistenciaNula(){
+        //arrange
+        FichaEstudianteServicio servicio = new FichaEstudianteServicio();
+        String cedula = "1726562322";
+        List<Sesion> sesiones = List.of(
+                new Sesion(LocalDate.of(2026, 3, 1), cedula, "AUSENTE"),
+                new Sesion(LocalDate.of(2026, 3, 2), cedula, "AUSENTE"),
+                new Sesion(LocalDate.of(2026, 3, 3), cedula, "AUSENTE"),
+                new Sesion(LocalDate.of(2026, 3, 4), cedula, "AUSENTE"),
+                new Sesion(LocalDate.of(2026, 3, 5), cedula, "AUSENTE")
+        );
+        //act
+        String resultado = servicio.calcularPorcentajeAsistencia(cedula, sesiones);
+        //assert
+        assertEquals("0,0 %", resultado);
+    }
 }
