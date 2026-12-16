@@ -1,6 +1,9 @@
 package tutoralerta.servicio;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+
+import java.util.List;
+
 import org.junit.jupiter.api.Test;
 
 public class ClasificadorRiesgoTest {
@@ -123,6 +126,28 @@ public class ClasificadorRiesgoTest {
         String nivel = clasificador.clasificarNivel(null, null, 0.01);
         //assert
         assertEquals("Bajo", nivel);
+    }
+
+    @Test // CP-13: Filtrado y orden de la lista de riesgo Alto > Medio, excluye Bajo, ordena por apellido
+    public void filtradoYOrdenDeListaDeRiesgo() {
+        //arrange
+        ClasificadorRiesgo clasificador = new ClasificadorRiesgo();
+        //act
+        List<RegistroRiesgo> entradas = List.of(
+                new RegistroRiesgo("Zapata", 60.0, 15.0),
+                new RegistroRiesgo("Alva", 65.0, 16.0),
+                new RegistroRiesgo("Meza", 75.0, 17.0),
+                new RegistroRiesgo("Baez", 78.0, 16.0),
+                new RegistroRiesgo("Cruz", 95.0, 18.0)
+        );
+        List<String> esperados = List.of(
+                "Alva (Alto)",
+                "Zapata (Alto)",
+                "Baez (Medio)",
+                "Meza (Medio)"
+        );
+        //assert
+        assertEquals(esperados, clasificador.obtenerListaRiesgo(entradas, 0.01));
     }
 
 }
