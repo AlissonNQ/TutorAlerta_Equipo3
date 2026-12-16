@@ -95,4 +95,14 @@ public class ClasificadorRiesgoTest {
         assertEquals("Bajo", nivel);
     }
 
+    @Test // CP-10: Clasificación solo por asistencia (estudiante sin notas) 
+    public void clasificacionSoloPorAsistenciaSinNotas() {
+        //arrange
+        ClasificadorRiesgo clasificador = new ClasificadorRiesgo();
+        //act
+        String nivel = clasificador.clasificarNivel(68.00, null, 0.01);
+        //assert
+        assertEquals("Alto", nivel);
+    }
+
 }
