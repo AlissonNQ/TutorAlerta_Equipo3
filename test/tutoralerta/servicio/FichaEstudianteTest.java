@@ -28,4 +28,20 @@ public class FichaEstudianteTest {
         //assert
         assertEquals("87,5 %", resultado);
     }
+
+    @Test //CP-02: Redondeo a 1 decimal (2 de 3 sesiones -> 66,7 %)
+    public void redondeoAsistenciaAUnDecimal(){
+        //arrange
+        FichaEstudianteServicio servicio = new FichaEstudianteServicio();
+        String cedula = "1726562322";
+        List<Sesion> sesiones = List.of(
+                new Sesion(LocalDate.of(2026, 3, 1), cedula, "PRESENTE"),
+                new Sesion(LocalDate.of(2026, 3, 2), cedula, "PRESENTE"),
+                new Sesion(LocalDate.of(2026, 3, 3), cedula, "AUSENTE")
+        );
+        //act
+        String resultado = servicio.calcularPorcentajeAsistencia(cedula, sesiones);
+        //assert
+        assertEquals("66,7 %", resultado);
+    }
 }
