@@ -105,4 +105,14 @@ public class ClasificadorRiesgoTest {
         assertEquals("Alto", nivel);
     }
 
+    @Test // CP-11: Clasificación solo por promedio (sin sesiones registradas)
+    public void clasificacionSoloPorPromedioSinSesiones() {
+        //arrange
+        ClasificadorRiesgo clasificador = new ClasificadorRiesgo();
+        //act
+        String nivel = clasificador.clasificarNivel(null, 15.50, 0.01);
+        //assert
+        assertEquals("Medio", nivel);
+    }
+
 }
