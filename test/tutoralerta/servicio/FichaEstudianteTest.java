@@ -92,4 +92,15 @@ public class FichaEstudianteTest {
         //assert
         assertEquals("Sin datos", resultado);
     }
+
+    @Test //CP-06: Cálculo estándar sobre 20 con 2 decimales ([14, 16, 15] -> "15,00")
+    public void calculoEstandarPromedioSobre20(){
+        //arrange
+        FichaEstudianteServicio servicio = new FichaEstudianteServicio();
+        List<Double> notas = List.of(14.0, 16.0, 15.0);
+        //act
+        String resultado = servicio.calcularPromedio(notas);
+        //assert
+        assertEquals("15,00", resultado);
+    }
 }
