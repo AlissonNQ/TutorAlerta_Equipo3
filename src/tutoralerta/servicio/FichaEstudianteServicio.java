@@ -86,4 +86,13 @@ public class FichaEstudianteServicio {
                 ).reversed())
                 .toList();
     }
+
+    public List<LocalDate> obtenerFaltasOrdenadasRecientesPrimero(String cedula, List<Sesion> sesiones) {
+        return sesiones.stream()
+                .filter(s -> cedula.equals(s.getCedula()))
+                .filter(s -> "AUSENTE".equalsIgnoreCase(s.getEstado()))
+                .map(Sesion::getFecha)
+                .sorted(Comparator.reverseOrder())
+                .toList();
+    }
 }
