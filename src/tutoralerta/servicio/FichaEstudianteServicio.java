@@ -2,8 +2,14 @@ package tutoralerta.servicio;
 
 import java.text.DecimalFormat;
 import java.text.DecimalFormatSymbols;
+import java.time.LocalDate;
+import java.util.Comparator;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Locale;
+import java.util.Map;
+import tutoralerta.modelo.Evaluacion;
+import tutoralerta.modelo.Nota;
 import tutoralerta.modelo.Sesion;
 
 public class FichaEstudianteServicio {
@@ -55,5 +61,29 @@ public class FichaEstudianteServicio {
         symbols.setDecimalSeparator(',');
         DecimalFormat df = new DecimalFormat("0.00", symbols);
         return df.format(promedio);
+    }
+
+    public List<Nota> obtenerNotasOrdenadasRecientesPrimero(
+            String cedula,
+            List<Evaluacion> evaluaciones,
+            List<Nota> notas
+    ) {
+        if (cedula == null || cedula.isBlank() || notas == null || notas.isEmpty()) {
+            return List.of();
+        }
+
+        Map<String, LocalDate> fechaPorEvaluacion = new HashMap<>();
+        if (evaluaciones != null) {
+            for (Evaluacion ev : evaluaciones) {
+                fechaPorEvaluacion.put(ev.getIdEvaluacion(), ev.getFecha());
+            }
+        }
+
+        return notas.stream()
+                .filter(n -> cedula.equals(n.getCedula()) && n.getCalificacion() >= 0.0)
+                .sorted(Comparator.comparing(
+                        (Nota n) -> fechaPorEvaluacion.getOrDefault(n.getIdEvaluacion(), LocalDate.MIN)
+                ).reversed())
+                .toList();
     }
 }
