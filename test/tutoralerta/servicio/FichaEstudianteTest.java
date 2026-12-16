@@ -103,4 +103,15 @@ public class FichaEstudianteTest {
         //assert
         assertEquals("15,00", resultado);
     }
+
+    @Test //CP-07: Redondeo a 2 decimales ([14, 15, 15] -> "14,67")
+    public void redondeoPromedioADosDecimales(){
+        //arrange
+        FichaEstudianteServicio servicio = new FichaEstudianteServicio();
+        List<Double> notas = List.of(14.0, 15.0, 15.0);
+        //act
+        String resultado = servicio.calcularPromedio(notas);
+        //assert
+        assertEquals("14,67", resultado);
+    }
 }
