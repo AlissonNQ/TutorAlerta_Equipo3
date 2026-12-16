@@ -1,6 +1,9 @@
 package tutoralerta.servicio;
 
+import java.text.DecimalFormat;
+import java.text.DecimalFormatSymbols;
 import java.util.List;
+import java.util.Locale;
 import tutoralerta.modelo.Sesion;
 
 public class FichaEstudianteServicio {
@@ -14,7 +17,14 @@ public class FichaEstudianteServicio {
                 .filter(s -> "PRESENTE".equalsIgnoreCase(s.getEstado()))
                 .count();
 
+        if (presentes == 0) {
+            return "Sin datos";
+        }
+
         double porcentaje = (presentes * 100.0) / sesionesEstudiante.size();
-        return String.valueOf(porcentaje).replace('.', ',') + " %";
+        DecimalFormatSymbols symbols = new DecimalFormatSymbols(Locale.of("es", "EC"));
+        symbols.setDecimalSeparator(',');
+        DecimalFormat df = new DecimalFormat("0.0", symbols);
+        return df.format(porcentaje) + " %";
     }
 }
