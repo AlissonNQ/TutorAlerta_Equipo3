@@ -40,6 +40,9 @@ public class FichaEstudianteServicio {
             }
         }
         double promedio = suma / notas.size();
-        return String.format(Locale.of("es", "EC"), "%.1f0", promedio);
+        DecimalFormatSymbols symbols = new DecimalFormatSymbols(Locale.of("es", "EC"));
+        symbols.setDecimalSeparator(',');
+        DecimalFormat df = new DecimalFormat("0.00", symbols);
+        return df.format(promedio);
     }
 }
