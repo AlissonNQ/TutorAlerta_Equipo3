@@ -1,5 +1,10 @@
 package tutoralerta.servicio;
 
+import java.text.Collator;
+import java.util.Comparator;
+import java.util.List;
+import java.util.Locale;
+
 public class ClasificadorRiesgo {
 
     private static final double LIMITE_ASISTENCIA_RIESGO_ALTO = 70;
@@ -31,6 +36,20 @@ public class ClasificadorRiesgo {
             return "Medio";
         }
         return "Bajo";
+    }
+
+    public List<String> obtenerListaRiesgo(List<RegistroRiesgo> entradas, double tolerancia) {
+        record Clasificado(String apellido, String nivel) {}
+
+        Collator ordenApellidos = Collator.getInstance(Locale.forLanguageTag("es-EC"));
+        return entradas.stream()
+                .map(r -> new Clasificado(r.apellido(),
+                        clasificarNivel(r.asistencia(), r.promedio(), tolerancia)))
+                .filter(c -> !"Bajo".equals(c.nivel()))
+                .sorted(Comparator.comparingInt((Clasificado c) -> "Alto".equals(c.nivel()) ? 0 : 1)
+                        .thenComparing(Clasificado::apellido, ordenApellidos))
+                .map(c -> c.apellido() + " (" + c.nivel() + ")")
+                .toList();
     }
 
     private static boolean estaPorDebajo(Double valor, double limite) {
