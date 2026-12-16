@@ -17,14 +17,7 @@ public class FichaEstudianteServicio {
                 .filter(s -> "PRESENTE".equalsIgnoreCase(s.getEstado()))
                 .count();
 
-        if (presentes == 0) {
-            return "Sin datos";
-        }
-
-        double porcentaje = (presentes == sesionesEstudiante.size())
-                ? 100.0
-                : (presentes * 100.0) / sesionesEstudiante.size();
-
+        double porcentaje = (presentes * 100.0) / sesionesEstudiante.size();
         DecimalFormatSymbols symbols = new DecimalFormatSymbols(Locale.of("es", "EC"));
         symbols.setDecimalSeparator(',');
         DecimalFormat df = new DecimalFormat("0.0", symbols);
