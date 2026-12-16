@@ -22,14 +22,18 @@ public class ClasificadorRiesgo {
      * @return "Alto", "Medio" o "Bajo"
      */
     public String clasificarNivel(Double asistencia, Double promedio) {
-        if ((asistencia != null && asistencia < LIMITE_ASISTENCIA_RIESGO_ALTO)
-                || (promedio != null && promedio < LIMITE_PROMEDIO_RIESGO_ALTO)) {
+        if (estaPorDebajo(asistencia, LIMITE_ASISTENCIA_RIESGO_ALTO)
+                || estaPorDebajo(promedio, LIMITE_PROMEDIO_RIESGO_ALTO)) {
             return "Alto";
         }
-        if ((asistencia != null && asistencia < LIMITE_ASISTENCIA_RIESGO_MEDIO)
-                || (promedio != null && promedio < LIMITE_PROMEDIO_RIESGO_MEDIO)) {
+        if (estaPorDebajo(asistencia, LIMITE_ASISTENCIA_RIESGO_MEDIO)
+                || estaPorDebajo(promedio, LIMITE_PROMEDIO_RIESGO_MEDIO)) {
             return "Medio";
         }
         return "Bajo";
+    }
+
+    private static boolean estaPorDebajo(Double valor, double limite) {
+        return valor != null && valor < limite;
     }
 }
