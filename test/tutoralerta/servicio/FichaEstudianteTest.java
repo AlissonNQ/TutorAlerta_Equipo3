@@ -169,4 +169,20 @@ public class FichaEstudianteTest {
                 faltas
         );
     }
+
+    @Test //CP-11: Estudiante con asistencia perfecta sin faltas (lista vacía [])
+    public void estudianteSinFaltasDevuelveListaVacia(){
+        //arrange
+        FichaEstudianteServicio servicio = new FichaEstudianteServicio();
+        String cedula = "1726562322";
+        List<Sesion> sesiones = List.of(
+                new Sesion(LocalDate.of(2026, 3, 1), cedula, "PRESENTE"),
+                new Sesion(LocalDate.of(2026, 3, 5), cedula, "PRESENTE"),
+                new Sesion(LocalDate.of(2026, 3, 10), cedula, "PRESENTE")
+        );
+        //act
+        List<LocalDate> faltas = servicio.obtenerFaltasOrdenadasRecientesPrimero(cedula, sesiones);
+        //assert
+        assertEquals(List.of(), faltas);
+    }
 }
