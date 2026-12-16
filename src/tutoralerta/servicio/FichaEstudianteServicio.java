@@ -14,6 +14,14 @@ import tutoralerta.modelo.Sesion;
 
 public class FichaEstudianteServicio {
 
+    private static final Locale LOCALE_EC = Locale.of("es", "EC");
+
+    private String formatearDecimal(double valor, String patron) {
+        DecimalFormatSymbols symbols = new DecimalFormatSymbols(LOCALE_EC);
+        symbols.setDecimalSeparator(',');
+        return new DecimalFormat(patron, symbols).format(valor);
+    }
+
     public String calcularPorcentajeAsistencia(String cedula, List<Sesion> sesiones) {
         if (cedula == null || cedula.isBlank() || sesiones == null || sesiones.isEmpty()) {
             return "Sin datos";
@@ -32,10 +40,7 @@ public class FichaEstudianteServicio {
                 .count();
 
         double porcentaje = (presentes * 100.0) / sesionesEstudiante.size();
-        DecimalFormatSymbols symbols = new DecimalFormatSymbols(Locale.of("es", "EC"));
-        symbols.setDecimalSeparator(',');
-        DecimalFormat df = new DecimalFormat("0.0", symbols);
-        return df.format(porcentaje) + " %";
+        return formatearDecimal(porcentaje, "0.0") + " %";
     }
 
     public String calcularPromedio(List<Double> notas) {
@@ -56,11 +61,7 @@ public class FichaEstudianteServicio {
             return "Sin notas";
         }
 
-        double promedio = suma / validas;
-        DecimalFormatSymbols symbols = new DecimalFormatSymbols(Locale.of("es", "EC"));
-        symbols.setDecimalSeparator(',');
-        DecimalFormat df = new DecimalFormat("0.00", symbols);
-        return df.format(promedio);
+        return formatearDecimal(suma / validas, "0.00");
     }
 
     public List<Nota> obtenerNotasOrdenadasRecientesPrimero(
@@ -88,6 +89,10 @@ public class FichaEstudianteServicio {
     }
 
     public List<LocalDate> obtenerFaltasOrdenadasRecientesPrimero(String cedula, List<Sesion> sesiones) {
+        if (cedula == null || cedula.isBlank() || sesiones == null || sesiones.isEmpty()) {
+            return List.of();
+        }
+
         return sesiones.stream()
                 .filter(s -> cedula.equals(s.getCedula()))
                 .filter(s -> "AUSENTE".equalsIgnoreCase(s.getEstado()))
