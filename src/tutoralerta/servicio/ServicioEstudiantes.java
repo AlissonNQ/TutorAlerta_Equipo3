@@ -2,6 +2,7 @@ package tutoralerta.servicio;
 
 import java.util.Comparator;
 import java.util.List;
+import java.util.regex.Pattern;
 import tutoralerta.modelo.Estudiante;
 import tutoralerta.persistencia.RepositorioEstudiantes;
 
@@ -10,6 +11,10 @@ import tutoralerta.persistencia.RepositorioEstudiantes;
  * Validaciones: cédula de 10 dígitos, unicidad, campos no vacíos.
  */
 public class ServicioEstudiantes {
+
+    private static final Pattern PATRON_CORREO = Pattern.compile(
+            "^[A-Za-z0-9+_.-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}$"
+    );
 
     private final RepositorioEstudiantes repositorio;
     private List<Estudiante> estudiantes;
@@ -58,6 +63,12 @@ public class ServicioEstudiantes {
             return errorCedula;
         }
 
+        // --- Validar formato de correo ---
+        String errorCorreo = validarCorreo(correo);
+        if (errorCorreo != null) {
+            return errorCorreo;
+        }
+
         // --- Validar unicidad de cédula ---
         if (existeCedula(cedula)) {
             return "Ya existe un estudiante con la cédula " + cedula + ".";
@@ -88,6 +99,13 @@ public class ServicioEstudiantes {
             return "El correo no puede estar vacío.";
         }
 
+        correo = correo.trim();
+
+        String errorCorreo = validarCorreo(correo);
+        if (errorCorreo != null) {
+            return errorCorreo;
+        }
+
         Estudiante est = buscarPorCedula(cedula);
         if (est == null) {
             return "No se encontró un estudiante con la cédula " + cedula + ".";
@@ -115,6 +133,23 @@ public class ServicioEstudiantes {
             if (!Character.isDigit(cedula.charAt(i))) {
                 return "La cédula debe contener solo dígitos numéricos.";
             }
+        }
+        return null;
+    }
+
+    public String validarCorreo(String correo) {
+        if (correo == null) {
+            return "El correo no puede estar vacío.";
+        }
+        String limpio = correo.trim();
+        if (limpio.isEmpty()) {
+            return "El correo no puede estar vacío.";
+        }
+        if (limpio.contains(" ") || limpio.contains("..")) {
+            return "El correo debe incluir usuario, '@' y un dominio válido (ej. usuario@dominio.com).";
+        }
+        if (!PATRON_CORREO.matcher(limpio).matches()) {
+            return "El correo debe incluir usuario, '@' y un dominio válido (ej. usuario@dominio.com).";
         }
         return null;
     }

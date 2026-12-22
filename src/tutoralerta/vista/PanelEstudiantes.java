@@ -95,6 +95,7 @@ public class PanelEstudiantes extends JPanel {
         txtNombres   = new JTextField(20);
         txtApellidos = new JTextField(20);
         txtCorreo    = new JTextField(20);
+        txtCorreo.setToolTipText("Formato: usuario@dominio.com");
 
         panelFormulario.add(new JLabel("  Cédula (10 dígitos):"));
         panelFormulario.add(txtCedula);
@@ -216,6 +217,7 @@ public class PanelEstudiantes extends JPanel {
                     "Registro exitoso", JOptionPane.INFORMATION_MESSAGE);
             limpiar();
             actualizarTabla();
+            //notificarCambioEstudiantes();
         }
     }
 
@@ -240,14 +242,26 @@ public class PanelEstudiantes extends JPanel {
         );
 
         if (error != null) {
-            JOptionPane.showMessageDialog(this, error,
-                    "Error al editar", JOptionPane.ERROR_MESSAGE);
+            manejarErrorFormulario(error, "Error al editar");
         } else {
             JOptionPane.showMessageDialog(this,
                     "Estudiante actualizado exitosamente.",
                     "Edición exitosa", JOptionPane.INFORMATION_MESSAGE);
             limpiar();
             actualizarTabla();
+            //notificarCambioEstudiantes();
+        }
+    }
+
+    private void manejarErrorFormulario(String error, String titulo) {
+        JOptionPane.showMessageDialog(this, error, titulo, JOptionPane.ERROR_MESSAGE);
+        String mensajeLower = error.toLowerCase();
+        if (mensajeLower.contains("correo")) {
+            txtCorreo.requestFocusInWindow();
+            txtCorreo.selectAll();
+        } else if (mensajeLower.contains("cédula") || mensajeLower.contains("cedula")) {
+            txtCedula.requestFocusInWindow();
+            txtCedula.selectAll();
         }
     }
 
