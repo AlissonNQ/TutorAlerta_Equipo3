@@ -23,6 +23,7 @@ public class VentanaPrincipal extends JFrame {
     private PanelEstudiantes panelEstudiantes;
     private PanelAsistencia panelAsistencia;
     private PanelNotas panelNotas;
+    private PanelClasificacionRiesgo panelClasificacionRiesgo;
 
     public VentanaPrincipal() {
 
@@ -86,10 +87,19 @@ public class VentanaPrincipal extends JFrame {
         panelNotas = new PanelNotas();
         pestanas.addTab("3. Notas", panelNotas);
 
-        // Sincronizar estudiantes y evaluaciones al entrar a la pestaña de Notas
+        // Módulo 4: Clasificación de Riesgo (HU-05)
+        panelClasificacionRiesgo = new PanelClasificacionRiesgo();
+        pestanas.addTab("4. Clasificación de Riesgo", panelClasificacionRiesgo);
+
+        // Sincronizar clasificación al registrar o editar estudiantes
+        panelEstudiantes.setOnEstudiantesCambiados(() -> panelClasificacionRiesgo.refrescarTabla());
+
+        // Sincronizar datos al cambiar de pestaña
         pestanas.addChangeListener(e -> {
             if (pestanas.getSelectedComponent() == panelNotas) {
                 panelNotas.recargarDatos();
+            } else if (pestanas.getSelectedComponent() == panelClasificacionRiesgo) {
+                panelClasificacionRiesgo.refrescarTabla();
             }
         });
 

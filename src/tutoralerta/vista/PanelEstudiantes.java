@@ -217,7 +217,7 @@ public class PanelEstudiantes extends JPanel {
                     "Registro exitoso", JOptionPane.INFORMATION_MESSAGE);
             limpiar();
             actualizarTabla();
-            //notificarCambioEstudiantes();
+            notificarCambioEstudiantes();
         }
     }
 
@@ -249,7 +249,22 @@ public class PanelEstudiantes extends JPanel {
                     "Edición exitosa", JOptionPane.INFORMATION_MESSAGE);
             limpiar();
             actualizarTabla();
-            //notificarCambioEstudiantes();
+            notificarCambioEstudiantes();
+        }
+    }
+
+    private Runnable onEstudiantesCambiados;
+
+    /**
+     * Registra un callback para notificar a la ventana principal cuando cambie la lista.
+     */
+    public void setOnEstudiantesCambiados(Runnable onEstudiantesCambiados) {
+        this.onEstudiantesCambiados = onEstudiantesCambiados;
+    }
+
+    private void notificarCambioEstudiantes() {
+        if (onEstudiantesCambiados != null) {
+            onEstudiantesCambiados.run();
         }
     }
 
