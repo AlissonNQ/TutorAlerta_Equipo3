@@ -43,7 +43,6 @@ public class PanelNotas extends JPanel {
 
     private JButton btnCrearEvaluacion;
     private JButton btnGuardarNotas;
-    private JButton btnRecargar;
     private JButton btnLimpiar;
 
     private JTable tabla;
@@ -104,21 +103,17 @@ public class PanelNotas extends JPanel {
 
         btnCrearEvaluacion = new JButton("Crear Evaluación");
         btnGuardarNotas    = new JButton("Guardar Notas");
-        btnRecargar        = new JButton("Recargar Guardadas");
         btnLimpiar         = new JButton("Limpiar Celdas");
 
         btnCrearEvaluacion.setBackground(azulMarino);
         btnCrearEvaluacion.setForeground(Color.WHITE);
         btnGuardarNotas.setBackground(azulMarino);
         btnGuardarNotas.setForeground(Color.WHITE);
-        btnRecargar.setBackground(lavandaPastel);
-        btnRecargar.setForeground(Color.BLACK);
         btnLimpiar.setBackground(lavandaPastel);
         btnLimpiar.setForeground(Color.BLACK);
 
         panelBotones.add(btnCrearEvaluacion);
         panelBotones.add(btnGuardarNotas);
-        panelBotones.add(btnRecargar);
         panelBotones.add(btnLimpiar);
 
         panelSuperior.add(panelBotones);
@@ -164,12 +159,6 @@ public class PanelNotas extends JPanel {
     private void configurarEventos() {
         btnCrearEvaluacion.addActionListener(e -> crearEvaluacion());
         btnGuardarNotas.addActionListener(e -> guardarNotas());
-        btnRecargar.addActionListener(e -> {
-            recargarDatos();
-            JOptionPane.showMessageDialog(this,
-                    "Evaluaciones y nómina de estudiantes recargadas desde CSV.",
-                    "Datos actualizados", JOptionPane.INFORMATION_MESSAGE);
-        });
         btnLimpiar.addActionListener(e -> limpiarCeldasNotas());
 
         cmbEvaluaciones.addActionListener(e -> {
