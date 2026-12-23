@@ -42,7 +42,7 @@ public class FichaEstudianteServicio {
         double porcentaje = (presentes * 100.0) / sesionesEstudiante.size();
         return formatearDecimal(porcentaje, "0.0") + " %";
     }
-
+    
     public String calcularPromedio(List<Double> notas) {
         if (notas == null || notas.isEmpty()) {
             return "Sin notas";
@@ -62,6 +62,28 @@ public class FichaEstudianteServicio {
         }
 
         return formatearDecimal(suma / validas, "0.00");
+    }
+
+    // =====================================================================
+    //  HU-B4 - Valores numericos para la Ficha del Estudiante.
+    //  STUB DEL PASO "ROJO": devuelven null hasta feat(HU-B4-CP1).
+    //  Permiten que la vista reciba Double directamente y evitan la
+    //  conversion fragil String -> Double -> String (defecto C1).
+    // =====================================================================
+
+    /** @return porcentaje de asistencia de 0 a 100, o null si no hay datos. */
+    public Double calcularPorcentajeAsistenciaNumerico(String cedula, List<Sesion> sesiones) {
+        return null;
+    }
+
+    /** @return promedio sobre 20, o null si no hay notas validas. */
+    public Double calcularPromedioNumerico(List<Double> notas) {
+        return null;
+    }
+
+    /** @return promedio del estudiante, o null si no tiene notas. */
+    public Double calcularPromedioDeEstudiante(String cedula, List<Nota> notas) {
+        return null;
     }
 
     public List<Nota> obtenerNotasOrdenadasRecientesPrimero(
