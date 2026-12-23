@@ -40,8 +40,8 @@ public class PanelEstudiantes extends JPanel {
     // --- Botones ---
     private JButton btnRegistrar;
     private JButton btnEditar;
+    private JButton btnVerFicha;
     private JButton btnLimpiar;
-
     // --- Tabla ---
     private JTable tabla;
     private DefaultTableModel modeloTabla;
@@ -114,6 +114,7 @@ public class PanelEstudiantes extends JPanel {
 
         btnRegistrar = new JButton("Registrar");
         btnEditar    = new JButton("Guardar Cambios");
+        btnVerFicha  = new JButton("Ver Ficha");
         btnLimpiar   = new JButton("Limpiar");
 
         //colores
@@ -121,6 +122,8 @@ public class PanelEstudiantes extends JPanel {
         btnRegistrar.setForeground(Color.WHITE);
         btnEditar.setBackground(azulMarino);
         btnEditar.setForeground(Color.WHITE);
+        btnVerFicha.setBackground(lavandaPastel);
+        btnVerFicha.setForeground(Color.BLACK);
         btnLimpiar.setBackground(lavandaPastel);
         btnLimpiar.setForeground(Color.BLACK);
         //
@@ -129,6 +132,7 @@ public class PanelEstudiantes extends JPanel {
 
         panelBotones.add(btnRegistrar);
         panelBotones.add(btnEditar);
+        panelBotones.add(btnVerFicha);
         panelBotones.add(btnLimpiar);
 
         panelSuperior.add(panelBotones);
@@ -180,6 +184,7 @@ public class PanelEstudiantes extends JPanel {
     private void configurarEventos() {
         btnRegistrar.addActionListener(e -> registrar());
         btnEditar.addActionListener(e -> editar());
+        btnVerFicha.addActionListener(e -> notificarVerFicha());
         btnLimpiar.addActionListener(e -> limpiar());
 
         // Al seleccionar una fila → cargar datos en el formulario (modo edición)
@@ -266,6 +271,29 @@ public class PanelEstudiantes extends JPanel {
         if (onEstudiantesCambiados != null) {
             onEstudiantesCambiados.run();
         }
+    }
+
+    private Runnable onVerFicha;
+
+    /**
+     * Registra el callback que VentanaPrincipal usa para abrir la ficha
+     * del estudiante seleccionado (mismo patrón que setOnEstudiantesCambiados).
+     */
+    public void setOnVerFicha(Runnable onVerFicha) {
+        this.onVerFicha = onVerFicha;
+    }
+
+    private void notificarVerFicha() {
+        if (onVerFicha != null) {
+            onVerFicha.run();
+        }
+    }
+
+    /**
+     * @return la cédula de la fila seleccionada, o null si no hay selección.
+     */
+    public String getCedulaSeleccionada() {
+        return NavegacionFicha.cedulaSeleccionada(tabla);
     }
 
     private void manejarErrorFormulario(String error, String titulo) {
