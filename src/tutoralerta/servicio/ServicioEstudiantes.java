@@ -2,6 +2,7 @@ package tutoralerta.servicio;
 
 import java.util.Comparator;
 import java.util.List;
+import java.time.LocalDate;
 import java.util.regex.Pattern;
 import tutoralerta.modelo.Estudiante;
 import tutoralerta.persistencia.RepositorioEstudiantes;
@@ -26,8 +27,10 @@ public class ServicioEstudiantes {
 
     /**
      * Retorna la lista de estudiantes ordenada por apellidos (A-Z).
+     * Recarga desde CSV para reflejar cambios realizados en otras pantallas.
      */
     public List<Estudiante> listar() {
+        estudiantes = repositorio.cargar();
         estudiantes.sort(Comparator.comparing(
                 Estudiante::getApellidos, String.CASE_INSENSITIVE_ORDER));
         return estudiantes;
@@ -75,7 +78,7 @@ public class ServicioEstudiantes {
         }
 
         // --- Registrar ---
-        Estudiante nuevo = new Estudiante(cedula, nombres, apellidos, correo);
+        Estudiante nuevo = new Estudiante(cedula, nombres, apellidos, correo, LocalDate.now());
         estudiantes.add(nuevo);
         estudiantes.sort(Comparator.comparing(
                 Estudiante::getApellidos, String.CASE_INSENSITIVE_ORDER));

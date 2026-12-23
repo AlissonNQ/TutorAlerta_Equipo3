@@ -14,6 +14,15 @@ import java.util.List;
 
 public class GestorCSV {
     public static File obtenerArchivo(String nombreArchivo){
+        String override = System.getProperty("tutoralerta.datos.dir");
+        if (override != null && !override.trim().isEmpty()) {
+            File carpetaOverride = new File(override.trim());
+            if (!carpetaOverride.exists()) {
+                carpetaOverride.mkdirs();
+            }
+            return new File(carpetaOverride, nombreArchivo);
+        }
+
         File carpetaLocal = new File("datos");
         if(carpetaLocal.exists() && carpetaLocal.isDirectory()){
             return new File(carpetaLocal, nombreArchivo);

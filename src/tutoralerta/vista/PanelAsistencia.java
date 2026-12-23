@@ -9,6 +9,7 @@ import java.time.LocalDate;
 import java.time.format.DateTimeParseException;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 import javax.swing.BorderFactory;
 import javax.swing.BoxLayout;
 import javax.swing.JButton;
@@ -172,21 +173,37 @@ public class PanelAsistencia extends JPanel {
             return;
         }
 
+        // Detener edición pendiente para no mezclar estados al cambiar de fecha.
+        if (tabla.isEditing() && tabla.getCellEditor() != null) {
+            tabla.getCellEditor().stopCellEditing();
+        }
+
+        // Carga los estados previamente guardados para la fecha seleccionada.
+        Map<String, String> estadosGuardados = repositorioSesiones.obtenerEstadosPorFecha(fecha);
+
         modeloTabla.setRowCount(0);
         List<Estudiante> lista = servicioEstudiantes.listar();
         for (int i = 0; i < lista.size(); i++) {
             Estudiante est = lista.get(i);
+            LocalDate fechaRegistro = est.getFechaRegistro();
+            // Solo mostrar si no hay fecha de registro (compatibilidad) o si la fecha es >= registro.
+            if (fechaRegistro != null && fecha.isBefore(fechaRegistro)) {
+                continue;
+            }
+
+            String estadoGuardado = estadosGuardados.get(est.getCedula());
+            boolean presente = !"AUSENTE".equalsIgnoreCase(estadoGuardado); // por defecto PRESENTE
             modeloTabla.addRow(new Object[]{
                     est.getCedula(),
                     est.getApellidos(),
                     est.getNombres(),
-                    Boolean.TRUE
+                    Boolean.valueOf(presente)
             });
         }
     }
 
     private void guardarAsistencia() {
-        if (tabla.isEditing()) {
+        if (tabla.isEditing() && tabla.getCellEditor() != null) {
             tabla.getCellEditor().stopCellEditing();
         }
 
@@ -202,28 +219,23 @@ public class PanelAsistencia extends JPanel {
             return;
         }
 
-        List<Sesion> sesionesExistentes = repositorioSesiones.cargar();
-        for (int i = 0; i < sesionesExistentes.size(); i++) {
-            if (sesionesExistentes.get(i).getFecha().equals(fecha)) {
-                JOptionPane.showMessageDialog(this,
-                        "Ya existe una sesión registrada para la fecha " + fecha + ".",
-                        "Sesión duplicada", JOptionPane.WARNING_MESSAGE);
-                return;
-            }
-        }
-
-        List<Sesion> nuevasSesiones = new ArrayList<>(sesionesExistentes);
+        List<Sesion> sesionesDeFecha = new ArrayList<>();
         for (int fila = 0; fila < modeloTabla.getRowCount(); fila++) {
             String cedula = (String) modeloTabla.getValueAt(fila, 0);
             Boolean presente = (Boolean) modeloTabla.getValueAt(fila, 3);
             String estado = Boolean.TRUE.equals(presente) ? "PRESENTE" : "AUSENTE";
-            nuevasSesiones.add(new Sesion(fecha, cedula, estado));
+            sesionesDeFecha.add(new Sesion(fecha, cedula, estado));
         }
 
-        repositorioSesiones.guardar(nuevasSesiones);
+        // Reemplaza solo la fecha actual (sin duplicados) y conserva otras fechas.
+        repositorioSesiones.guardarPorFecha(fecha, sesionesDeFecha);
         JOptionPane.showMessageDialog(this,
                 "Asistencia guardada para la fecha " + fecha + ".",
                 "Guardado exitoso", JOptionPane.INFORMATION_MESSAGE);
+    }
+
+    public void recargarLista() {
+        cargarEstudiantesPresentes();
     }
 
     private void limpiarPantalla() {

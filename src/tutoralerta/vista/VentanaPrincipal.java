@@ -100,6 +100,8 @@ public class VentanaPrincipal extends JFrame {
                 panelNotas.recargarDatos();
             } else if (pestanas.getSelectedComponent() == panelClasificacionRiesgo) {
                 panelClasificacionRiesgo.refrescarTabla();
+            } else if (pestanas.getSelectedComponent() == panelAsistencia) {
+                panelAsistencia.recargarLista();
             }
         });
 
